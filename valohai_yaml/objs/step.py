@@ -63,6 +63,7 @@ class Step(Item):
         environment_variable_groups: Iterable[str] = (),
         environment: str | None = None,
         autorestart: bool | None = None,  # tri-state; None means "not set in the config"
+        ignore_purged_data: bool | None = None,
         runtime_config_preset: str | None = None,  # preset ID or slug
         description: str | None = None,
         upload_store: str | None = None,
@@ -82,6 +83,7 @@ class Step(Item):
         self.description = description
         self.environment = str(environment) if environment else None
         self.autorestart = autorestart
+        self.ignore_purged_data = ignore_purged_data
         self.runtime_config_preset = str(runtime_config_preset) if runtime_config_preset else None
         self.icon = str(icon) if icon else None
         self.category = str(category) if category else None
@@ -109,6 +111,7 @@ class Step(Item):
     def parse(cls, data: SerializedDict) -> Step:
         kwargs = parse_common_step_properties(data)
         kwargs["cache_volumes"] = kwargs.pop("cache-volumes", ())
+        kwargs["ignore_purged_data"] = kwargs.pop("ignore-purged-data", None)
         kwargs["time_limit"] = parse_duration(kwargs.pop("time-limit", None))
         kwargs["no_output_timeout"] = parse_duration(
             kwargs.pop("no-output-timeout", None),
@@ -142,6 +145,7 @@ class Step(Item):
             ("outputs", self.outputs),
             ("environment", self.environment),
             ("autorestart", self.autorestart),
+            ("ignore-purged-data", self.ignore_purged_data),
             ("runtime-config-preset", self.runtime_config_preset),
             ("environment-variables", self.environment_variables),
             ("environment-variable-groups", self.environment_variable_groups),

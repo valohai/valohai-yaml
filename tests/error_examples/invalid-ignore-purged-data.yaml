@@ -1,0 +1,5 @@
+- step:
+    name: train
+    image: busybox
+    command: echo hello
+    ignore-purged-data: "false"

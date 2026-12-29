@@ -705,6 +705,10 @@ register(
                 "type": "array",
             },
             "icon": {"description": "URL to the icon representing the step", "type": "string"},
+            "ignore-purged-data": {
+                "description": "Allow executions of this step when input datasets contain purged data.",
+                "type": "boolean",
+            },
             "image": {"description": "The Docker image to use for this step.", "type": "string"},
             "inputs": {
                 "description": "The inputs expected by the step.",

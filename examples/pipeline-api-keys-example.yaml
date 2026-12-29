@@ -6,6 +6,7 @@
     runtime-config-preset: some-preset
     time-limit: 5m
     no-output-timeout: 1h
+    ignore-purged-data: false
     upload-store: some-store
     stop-condition: loss < 0.1
     source-path: kitchen.py

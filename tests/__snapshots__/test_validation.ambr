@@ -63,6 +63,14 @@
   error: Target specifier 'batch2.input' must have 3 parts (it has 2)
   '''
 # ---
+# name: test_bad_examples_cli[invalid-ignore-purged-data.yaml]
+  '''
+  *** 1 errors, 0 warnings
+  ------------------------------------------------------------
+  >>> invalid-ignore-purged-data.yaml
+  error:   Type validation on step.ignore-purged-data.type: 'false' is not of type 'boolean' (0.step.ignore-purged-data)
+  '''
+# ---
 # name: test_bad_examples_cli[invalid-indentation-with-valid-YAML.yaml]
   '''
   *** 1 errors, 0 warnings

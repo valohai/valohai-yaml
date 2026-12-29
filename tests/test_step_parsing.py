@@ -7,6 +7,8 @@ from valohai_yaml.objs.input import DownloadIntent, Input, KeepDirectories
 def test_parse_inputs(example2_config):
     config = example2_config
     step = config.steps["run training"]
+    assert step.ignore_purged_data is None
+    assert "ignore-purged-data" not in step.serialize()
     assert len(step.inputs) == 5
     assert len([inp.description for inp in step.inputs.values() if inp.description]) == 4
 
@@ -145,6 +147,7 @@ def test_parse_step_description(example1_config):
 def test_input_extras(input_extras_config):
     config = input_extras_config
     step = config.steps["example"]
+    assert step.ignore_purged_data is True
     assert step.inputs["model"].keep_directories == KeepDirectories.NONE
     assert step.inputs["model"].filename == "model.pb"
     assert step.inputs["model"].download == DownloadIntent.ALWAYS

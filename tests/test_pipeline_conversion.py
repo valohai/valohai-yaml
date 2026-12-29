@@ -224,6 +224,7 @@ def test_pipeline_conversion_emits_snake_case_keys(pipeline_api_keys_config: Con
     assert template["environment_variables"] == {"SOME_VAR": "some-value", "OTHER_VAR": "other-value"}
     assert template["environment_variable_groups"] == ["some-group"]
     assert template["time_limit"] == 300
+    assert template["ignore_purged_data"] is False
     assert template["upload_store"] == "some-store"
     assert template["runtime_config"]["no_output_timeout"] == 3600
     # User-defined names are not mangled
