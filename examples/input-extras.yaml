@@ -2,6 +2,7 @@
     name: example
     image: busybox
     command: hello
+    ignore-purged-data: true
     inputs:
       - name: model
         default: s3://foo/model361100.pb
